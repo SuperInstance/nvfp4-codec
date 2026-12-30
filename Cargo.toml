@@ -1,0 +1,21 @@
+[package]
+name = "nvfp4-codec"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.74"
+license = "MIT OR Apache-2.0"
+description = "Zero-dependency NVFP4 (E2M1 + UE4M3 block scales), FP8-E4M3, and FP6 E2M3/E3M2 codec with the cuBLASLt blocked-scale swizzle and golden vectors from real Dory2-4B-NVFP4 harness data"
+repository = "https://github.com/SuperInstance/nvfp4-codec"
+documentation = "https://docs.rs/nvfp4-codec"
+readme = "README.md"
+keywords = ["nvfp4", "fp4", "quantization", "tensor-core", "fp8"]
+categories = ["encoding", "science", "no-std"]
+exclude = ["tests/fixtures/**"]
+
+[features]
+default = ["std"]
+# JSON report output (nvfp4-codec/v1). Off => pure #![no_std] core.
+std = []
+
+[profile.release]
+opt-level = 2
